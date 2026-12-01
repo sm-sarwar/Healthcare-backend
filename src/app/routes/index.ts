@@ -7,6 +7,6 @@ const router = Router()
 
 router.use("/specialties", specialtyRoutes)
 router.use("/auth", AuthRoutes)
-router.use("/doctors", UserRoutes)
+router.use("/users", UserRoutes)
 
 export const IndexRoutes = router;
