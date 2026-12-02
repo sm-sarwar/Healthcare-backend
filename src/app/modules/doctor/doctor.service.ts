@@ -24,7 +24,29 @@ const getDoctorById = async (id: string) =>{
     return doctor
 }
 
+const deleteDoctorById = async (id: string)=>{
+
+    const existingDoctor = await prisma.doctor.findUnique({
+        where: {
+            id: id
+        }
+    })
+
+    if(!existingDoctor){
+        throw new Error("Doctor not found")
+    }
+
+    const doctor = await prisma.doctor.delete({
+        where: {
+            id: id
+        }
+    })
+    return doctor
+}
+
+
 export const DoctorService = {
     getAllDoctors,
-    getDoctorById
+    getDoctorById,
+    deleteDoctorById
 }

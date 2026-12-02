@@ -31,6 +31,8 @@ const getDoctorById = catchAsync(
     }
 )
 
+
+
 export const DoctorController = {
     getAllDoctors,
     getDoctorById
