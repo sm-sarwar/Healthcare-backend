@@ -31,9 +31,21 @@ const getDoctorById = catchAsync(
     }
 )
 
-
+const deleteDoctorById = catchAsync(
+    async (req: Request, res: Response)=>{
+        const { id } = req.params
+        const result = await DoctorService.deleteDoctorById(id as string)
+        sendResponse(res, {
+            httpStatusCode: status.OK,
+            success: true,
+            message: "Doctor deleted successfully",
+            data: result
+        })
+    }
+)
 
 export const DoctorController = {
     getAllDoctors,
-    getDoctorById
+    getDoctorById,
+    deleteDoctorById
 }
