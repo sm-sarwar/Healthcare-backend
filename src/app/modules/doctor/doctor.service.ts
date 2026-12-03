@@ -1,5 +1,6 @@
 import { prisma } from "../../lib/prisma"
 
+// get all doctor 
 const getAllDoctors = async () =>{
     const doctors = await prisma.doctor.findMany({
         include : {
@@ -14,7 +15,7 @@ const getAllDoctors = async () =>{
     return doctors
 }
 
-
+// get doctor by id 
 const getDoctorById = async (id: string) =>{
     const doctor = await prisma.doctor.findUnique({
         where: {
@@ -24,6 +25,7 @@ const getDoctorById = async (id: string) =>{
     return doctor
 }
 
+// delete doctor
 const deleteDoctorById = async (id: string)=>{
 
     const existingDoctor = await prisma.doctor.findUnique({
@@ -45,8 +47,31 @@ const deleteDoctorById = async (id: string)=>{
 }
 
 
+// update doctor 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const updateDoctorById = async (id: string, data: any)=>{
+    const existingDoctor = await prisma.doctor.findUnique({
+        where: {
+            id : id 
+        }
+    })
+
+    if(!existingDoctor){
+        throw new Error("Doctor not found")
+    }
+
+    const doctor = await prisma.doctor.update({
+        where: {
+            id: id
+        },
+        data: data
+    })
+    return doctor
+}
+
 export const DoctorService = {
     getAllDoctors,
     getDoctorById,
-    deleteDoctorById
+    deleteDoctorById,
+    updateDoctorById
 }
