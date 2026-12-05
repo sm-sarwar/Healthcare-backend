@@ -16,12 +16,29 @@ const getAllDoctors = async () =>{
 }
 
 // get doctor by id 
-const getDoctorById = async (id: string) =>{
-    const doctor = await prisma.doctor.findUnique({
+// const getDoctorById = async (id: string) =>{
+//     const doctor = await prisma.doctor.findUnique({
+//         where: {
+//             id: id
+//         }
+//     })
+//     return doctor
+// }
+
+
+const getDoctorById = async (id: string) => {
+
+    const doctor = await prisma.doctor.findFirst({
         where: {
-            id: id
+            id,
+            isDeleted: false
         }
     })
+
+    if (!doctor) {
+        throw new Error("Doctor not found")
+    }
+
     return doctor
 }
 
