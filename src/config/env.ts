@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 
-
-dotenv.config();
+// must be called before any other code that uses environment variables
+dotenv.config(); 
 
 interface EnvConfig {
     NODE_ENV: string;
@@ -10,6 +10,7 @@ interface EnvConfig {
     BETTER_AUTH_SECRET: string;
     BETTER_AUTH_URL: string;
 }
+
 
 const loadEnvVariables = (): EnvConfig => {
 

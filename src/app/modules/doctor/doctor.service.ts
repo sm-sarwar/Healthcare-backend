@@ -15,16 +15,6 @@ const getAllDoctors = async () =>{
     return doctors
 }
 
-// get doctor by id 
-// const getDoctorById = async (id: string) =>{
-//     const doctor = await prisma.doctor.findUnique({
-//         where: {
-//             id: id
-//         }
-//     })
-//     return doctor
-// }
-
 
 const getDoctorById = async (id: string) => {
 
@@ -41,27 +31,6 @@ const getDoctorById = async (id: string) => {
 
     return doctor
 }
-
-// delete doctor
-// const deleteDoctorById = async (id: string)=>{
-
-//     const existingDoctor = await prisma.doctor.findUnique({
-//         where: {
-//             id: id
-//         }
-//     })
-
-//     if(!existingDoctor){
-//         throw new Error("Doctor not found")
-//     }
-
-//     const doctor = await prisma.doctor.delete({
-//         where: {
-//             id: id
-//         }
-//     })
-//     return doctor
-// }
 
 const deleteDoctorById = async (id: string) => {
 
@@ -88,7 +57,6 @@ const deleteDoctorById = async (id: string) => {
 
     return doctor
 }
-
 
 // update doctor 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
