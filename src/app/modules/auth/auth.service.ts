@@ -77,7 +77,12 @@ const loginUser = async (payload : ILoginUserPayload) =>{
     if(data.user.isDeleted || data.user.status === UserStatus.DELETED) {
         throw new Error ("User is deleted")
     }
-    return data;
+    const token = data.session?.access_token;
+
+    return {
+        ...data,
+        token
+    };
 }
 
 export const AuthService = {
