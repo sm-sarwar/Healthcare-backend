@@ -29,12 +29,6 @@ const decodeToken = (token: string) =>{
     return decoded;
 }
 
-const getAccessToken = (token: string) =>{
-    const decoded = jwt.decode(token) as JwtPayload;
-    return decoded?.accessToken;
-}
-
-
 export const jwtUtils = {
     createToken,
     verifyToken,
